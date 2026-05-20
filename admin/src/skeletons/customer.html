@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers • GramBhoj Admin</title>
+    <style>
+        :root {
+            --primary: #0d6efd;
+            --primary-dark: #0a58ca;
+            --dark: #1f2937;
+            --gray: #64748b;
+            --light: #f8fafc;
+            --skeleton-base: #e2e8f0;
+            --skeleton-shimmer: #f1f5f9;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #f1f5f9;
+            color: var(--dark);
+        }
+        
+        /* Sidebar & Topbar */
+        .sidebar {
+            position: fixed; left: 0; top: 0; bottom: 0; width: 260px;
+            background: white; box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+            z-index: 1000; transition: all 0.4s;
+        }
+        .sidebar-header { padding: 24px 20px; border-bottom: 1px solid #e2e8f0; }
+        .logo { font-size: 28px; font-weight: 800; color: var(--primary); }
+        
+        .nav-menu { display: flex; flex-direction: column; }
+        .nav-item {
+            padding: 14px 24px; display: flex; align-items: center; gap: 14px;
+            color: var(--gray); text-decoration: none; font-weight: 500;
+        }
+        .nav-item:hover, .nav-item.active { background: #eff6ff; color: var(--primary); border-left: 4px solid var(--primary); }
+        
+        .topbar {
+            position: fixed; top: 0; left: 260px; right: 0; height: 75px;
+            background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: flex; align-items: center; padding: 0 25px; z-index: 999;
+        }
+        .toggle-btn { font-size: 28px; cursor: pointer; color: var(--gray); }
+        
+        .main-content {
+            margin-left: 260px; padding: 90px 20px 40px; transition: margin-left 0.4s;
+        }
+        
+        .container { max-width: 1350px; margin: 0 auto; }
+        
+        .page-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 25px; flex-wrap: wrap; gap: 15px;
+        }
+        
+        .page-title { font-size: 28px; font-weight: 700; }
+        
+        /* Controls */
+        .controls {
+            display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex: 1; min-width: 280px;
+            background: white; border: 1px solid #e2e8f0;
+            border-radius: 12px; padding: 12px 16px;
+            display: flex; align-items: center;
+        }
+        
+        .search-box input {
+            border: none; outline: none; width: 100%; margin-left: 10px;
+            font-size: 16px;
+        }
+        
+        select, button {
+            padding: 10px 16px; border: 1px solid #e2e8f0;
+            border-radius: 12px; background: white;
+            font-size: 14px;
+        }
+        
+        /* Table */
+        .table-container {
+            background: white; border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08); overflow-x: auto;
+        }
+        
+        table {
+            width: 100%; border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 16px 20px; text-align: left; white-space: nowrap;
+        }
+        
+        th {
+            background: #f8fafc; font-weight: 600; color: var(--gray);
+        }
+        
+        tr:not(.skeleton-tr):hover {
+            background: #f8fafc;
+        }
+        
+        .customer-name { font-weight: 600; }
+        
+        .status {
+            padding: 6px 14px; border-radius: 50px; font-size: 13px; font-weight: 600;
+            display: inline-block;
+        }
+        .status.active { background: #dcfce7; color: #166534; }
+        .status.inactive { background: #fee2e2; color: #991b1b; }
+        
+        /* Mobile Responsive Layout */
+        .mobile-card {
+            display: none; background: white; margin-bottom: 15px;
+            border-radius: 16px; padding: 18px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex; justify-content: center; gap: 8px; margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .page-btn {
+            padding: 10px 16px; border: 1px solid #e2e8f0;
+            border-radius: 10px; cursor: pointer; background: white;
+            user-select: none;
+        }
+        .page-btn.active {
+            background: var(--primary); color: white; border-color: var(--primary);
+        }
+
+        /* --- Skeleton Loader UI CSS Engine --- */
+        .skeleton-block {
+            height: 16px;
+            background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shimmer) 50%, var(--skeleton-base) 75%);
+            background-size: 200% 100%;
+            animation: skeleton-shimmer-loop 1.4s infinite linear;
+            border-radius: 6px;
+            display: inline-block;
+        }
+        
+        .skeleton-badge { height: 24px; border-radius: 50px; }
+        .skeleton-btn { height: 32px; border-radius: 8px; }
+
+        @keyframes skeleton-shimmer-loop {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        /* Responsive Viewports */
+        @media (max-width: 992px) {
+            .sidebar { width: 78px; }
+            .sidebar .logo { font-size: 18px; text-align: center; }
+            .sidebar .nav-text { display: none; }
+            .topbar { left: 78px; }
+            .main-content { margin-left: 78px; }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); width: 260px; }
+            .sidebar .nav-text { display: inline; }
+            .sidebar.active { transform: translateX(0); }
+            .topbar { left: 0; }
+            .main-content { margin-left: 0; }
+            
+            .table-container { display: none; }
+            .mobile-card { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">GramBhoj</div>
+        </div>
+        <div class="nav-menu">
+            <a href="#" class="nav-item"><span>📊</span> <span class="nav-text">Dashboard</span></a>
+            <a href="#" class="nav-item"><span>🍛</span> <span class="nav-text">Menu</span></a>
+            <a href="#" class="nav-item"><span>📦</span> <span class="nav-text">Orders</span></a>
+            <a href="#" class="nav-item active"><span>👥</span> <span class="nav-text">Customers</span></a>
+            <a href="#" class="nav-item"><span>🚚</span> <span class="nav-text">Delivery</span></a>
+            <a href="#" class="nav-item"><span>📈</span> <span class="nav-text">Analytics</span></a>
+        </div>
+    </div>
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <span class="toggle-btn" onclick="toggleSidebar()">☰</span>
+        <div style="margin-left:20px; font-size:20px; font-weight:600;">Customers</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1 class="page-title" id="pageTitle">All Customers (1,284)</h1>
+            </div>
+
+            <!-- Filters -->
+            <div class="controls">
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" id="searchInput" placeholder="Search by name, phone or email..." oninput="handleFilterChange()">
+                </div>
+                
+                <select id="statusFilter" onchange="handleFilterChange()">
+                    <option value="">All Status</option>
+                    <option value="active">Active</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+                
+                <select id="sortBy" onchange="handleFilterChange()">
+                    <option value="name">Sort by Name</option>
+                    <option value="orders">Sort by Orders</option>
+                    <option value="date">Sort by Join Date</option>
+                </select>
+                
+                <button onclick="exportData()" style="background:var(--primary); color:white; border:none; padding:10px 20px; border-radius:12px; cursor:pointer; font-weight: 500;">
+                    Export CSV
+                </button>
+            </div>
+
+            <!-- Desktop Table View -->
+            <div class="table-container">
+                <table id="customersTable">
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Location</th>
+                            <th>Total Orders</th>
+                            <th>Join Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Populated dynamically with Skeletons or Data -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Cards View -->
+            <div id="mobileCards"></div>
+
+            <!-- Pagination Grid -->
+            <div class="pagination" id="pagination"></div>
+        </div>
+    </div>
+
+    <script>
+        // Sample Mock Database
+        let customers = [
+            { id: 1, name: "Rahim Khan", phone: "+880 1711-234567", location: "Sylhet", orders: 24, joinDate: "2025-01-15", status: "active" },
+            { id: 2, name: "Priya Das", phone: "+880 1812-987654", location: "Dhaka", orders: 18, joinDate: "2025-02-03", status: "active" },
+            { id: 3, name: "Arjun Roy", phone: "+880 1913-456789", location: "Chittagong", orders: 9, joinDate: "2024-12-20", status: "inactive" },
+            { id: 4, name: "Nadia Ahmed", phone: "+880 1614-112233", location: "Sylhet", orders: 32, joinDate: "2025-03-10", status: "active" },
+            { id: 5, name: "Sabbir Hossain", phone: "+880 1515-998877", location: "Dhaka", orders: 15, joinDate: "2025-01-28", status: "active" },
+            { id: 6, name: "Fahmida Kamal", phone: "+880 1712-554433", location: "Sylhet", orders: 41, joinDate: "2025-04-02", status: "active" },
+            { id: 7, name: "Tanvir Rahman", phone: "+880 1311-778899", location: "Khulna", orders: 5, joinDate: "2025-02-14", status: "inactive" }
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 5;
+
+        // Generates the structure for the skeleton table matching widths explicitly
+        function injectSkeletonLoaders() {
+            const tbody = document.getElementById('tableBody');
+            const mobileContainer = document.getElementById('mobileCards');
+            
+            tbody.innerHTML = '';
+            mobileContainer.innerHTML = '';
+
+            // Inject 5 explicit rows of table structural skeletons
+            for (let i = 0; i < itemsPerPage; i++) {
+                const row = `
+                    <tr class="skeleton-tr">
+                        <td><div class="skeleton-block" style="width: 130px;"></div></td>
+                        <td><div class="skeleton-block" style="width: 140px;"></div></td>
+                        <td><div class="skeleton-block" style="width: 90px;"></div></td>
+                        <td><div class="skeleton-block" style="width: 40px;"></div></td>
+                        <td><div class="skeleton-block" style="width: 100px;"></div></td>
+                        <td><div class="skeleton-block skeleton-badge" style="width: 75px;"></div></td>
+                        <td><div class="skeleton-block skeleton-btn" style="width: 60px;"></div></td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            }
+
+            // Inject 3 explicit mobile layout cards skeletons 
+            for (let i = 0; i < 3; i++) {
+                const card = `
+                    <div class="mobile-card">
+                        <div class="skeleton-block" style="width: 50%; margin-bottom: 10px; height: 18px;"></div><br>
+                        <div class="skeleton-block" style="width: 75%; margin-bottom: 15px;"></div><br>
+                        <div class="skeleton-block" style="width: 40%; margin-bottom: 12px;"></div><br>
+                        <div class="skeleton-block skeleton-badge" style="width: 70px; display:block; margin-bottom:12px;"></div>
+                        <div class="skeleton-block skeleton-btn" style="width: 100%;"></div>
+                    </div>
+                `;
+                mobileContainer.innerHTML += card;
+            }
+            // Clear out pagination numbers during loading states
+            document.getElementById('pagination').innerHTML = '';
+        }
+
+        // Renders real dynamic elements onto DOM interface
+        function renderTable(filteredCustomers) {
+            const tbody = document.getElementById('tableBody');
+            const mobileContainer = document.getElementById('mobileCards');
+            
+            document.getElementById('pageTitle').innerText = `All Customers (${filteredCustomers.length})`;
+            tbody.innerHTML = '';
+            mobileContainer.innerHTML = '';
+
+            if (filteredCustomers.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--gray); padding: 40px 0;">No matching customers found.</td></tr>`;
+                mobileContainer.innerHTML = `<div style="text-align:center; color:var(--gray); padding: 20px 0;">No matching customers found.</div>`;
+                return;
+            }
+
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const paginated = filteredCustomers.slice(start, end);
+
+            // Populate Desktop Data Rows
+            paginated.forEach(customer => {
+                const row = `
+                    <tr>
+                        <td><strong class="customer-name">${customer.name}</strong></td>
+                        <td>${customer.phone}</td>
+                        <td>${customer.location}</td>
+                        <td><strong>${customer.orders}</strong></td>
+                        <td>${customer.joinDate}</td>
+                        <td><span class="status ${customer.status}">${customer.status.toUpperCase()}</span></td>
+                        <td><button onclick="viewCustomer(${customer.id})" style="background:var(--primary);color:white;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:500;">View</button></td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+
+            // Populate Mobile Layout Interface 
+            paginated.forEach(customer => {
+                const card = `
+                    <div class="mobile-card">
+                        <strong>${customer.name}</strong><br>
+                        <small style="color: var(--gray); display:block; margin: 4px 0 10px 0;">${customer.phone} • ${customer.location}</small>
+                        <p style="margin-bottom:10px; font-size:14px;">Orders: <strong>${customer.orders}</strong> | Joined: ${customer.joinDate}</p>
+                        <span class="status ${customer.status}" style="margin-bottom:12px;">${customer.status.toUpperCase()}</span>
+                        <button onclick="viewCustomer(${customer.id})" style="width:100%;padding:10px;background:var(--primary);color:white;border:none;border-radius:10px;font-weight:500;cursor:pointer;">View Details</button>
+                    </div>
+                `;
+                mobileContainer.innerHTML += card;
+            });
+
+            renderPagination(filteredCustomers.length);
+        }
+
+        function renderPagination(totalItems) {
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            let html = '';
+            if (totalPages <= 1) return; // Keep clean UI space if single page matches
+            
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<div class="page-btn ${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</div>`;
+            }
+            document.getElementById('pagination').innerHTML = html;
+        }
+
+        function goToPage(page) {
+            currentPage = page;
+            processDataPipeline();
+        }
+
+        // Trigger dynamic mock network delay to visualize the clean structural animation pipeline
+        function handleFilterChange() {
+            currentPage = 1; 
+            processDataPipeline();
+        }
+
+        function processDataPipeline() {
+            injectSkeletonLoaders();
+            
+            // Simulates realistic client-server async loading pipeline (500ms feel)
+            setTimeout(() => {
+                const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+                const statusFilter = document.getElementById('statusFilter').value;
+                const sortBy = document.getElementById('sortBy').value;
+                
+                let results = customers.filter(c => {
+                    return (c.name.toLowerCase().includes(searchTerm) || 
+                            c.phone.includes(searchTerm) || 
+                            c.location.toLowerCase().includes(searchTerm)) &&
+                           (!statusFilter || c.status === statusFilter);
+                });
+
+                if (sortBy === 'orders') {
+                    results.sort((a, b) => b.orders - a.orders);
+                } else if (sortBy === 'date') {
+                    results.sort((a, b) => new Date(b.joinDate) - new Date(a.joinDate));
+                } else {
+                    results.sort((a, b) => a.name.localeCompare(b.name));
+                }
+
+                renderTable(results);
+            }, 450);
+        }
+
+        function viewCustomer(id) {
+            const customer = customers.find(c => c.id === id);
+            alert(`Customer Details:\n\nName: ${customer.name}\nPhone: ${customer.phone}\nLocation: ${customer.location}\nTotal Orders: ${customer.orders}\nStatus: ${customer.status.toUpperCase()}`);
+        }
+
+        function exportData() {
+            alert("✅ Customer data exported successfully (CSV downloading in production)");
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        window.onload = () => {
+            processDataPipeline();
+            console.log('%c GramBhoj Admin Pipeline Core Running Smoothly!', 'color:#0d6efd; font-size:14px; font-weight:bold');
+        };
+    </script>
+</body>
+</html>
