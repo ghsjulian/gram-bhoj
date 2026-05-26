@@ -73,6 +73,76 @@ const createUsersSeeder = async () => {
             password: hashedPassword,
             role: "USER",
         },
+    {
+        name: "Priya Sharma",
+        email: "priya@example.com",
+        phone: "01710000012",
+        password: hashedPassword,
+        role: "USER",
+    },
+    {
+        name: "Ananya Verma",
+        email: "ananya@example.com",
+        phone: "01710000013",
+        password: hashedPassword,
+        role: "USER",
+    },
+    {
+        name: "Sneha Patel",
+        email: "sneha@example.com",
+        phone: "01710000014",
+        password: hashedPassword,
+        role: "USER",
+    },
+    {
+        name: "Kavya Reddy",
+        email: "kavya@example.com",
+        phone: "01710000015",
+        password: hashedPassword,
+        role: "USER",
+    },
+    {
+        name: "Pooja Singh",
+        email: "pooja@example.com",
+        phone: "01710000016",
+        password: hashedPassword,
+        role: "USER",
+    },
+    {
+        name: "Riya Das",
+        email: "riya@example.com",
+        phone: "01710000017",
+        password: hashedPassword,
+        role: "USER",
+    },
+    {
+        name: "Neha Gupta",
+        email: "neha@example.com",
+        phone: "01710000018",
+        password: hashedPassword,
+        role: "USER",
+    },
+    {
+        name: "Aditi Mishra",
+        email: "aditi@example.com",
+        phone: "01710000019",
+        password: hashedPassword,
+        role: "USER",
+    },
+    {
+        name: "Ishita Roy",
+        email: "ishita@example.com",
+        phone: "01710000020",
+        password: hashedPassword,
+        role: "USER",
+    },
+    {
+        name: "Meera Joshi",
+        email: "meera@example.com",
+        phone: "01710000021",
+        password: hashedPassword,
+        role: "USER",
+    }
     ];
 };
 

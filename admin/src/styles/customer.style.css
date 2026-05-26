@@ -28,7 +28,7 @@
 	background: white;
 	border: 1px solid #e2e8f0;
 	border-radius: 12px;
-	padding: 12px 16px;
+	padding: 5px 16px;
 	display: flex;
 	align-items: center;
 }
@@ -42,8 +42,8 @@
 }
 .controls select,
 .controls button {
-    outline: none;
-	padding: 10px 16px;
+	outline: none;
+	padding: 8px 16px;
 	border: 1px solid #e2e8f0;
 	border-radius: 12px;
 	background: white;
@@ -56,7 +56,17 @@
 	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 	overflow: hidden;
 }
-
+#tableBody td img {
+	width: 50px;
+	height: 45px;
+	object-fit: cover;
+	border-radius: 5px;
+}
+#tableBody td#food-title {
+    text-overflow: ellipsis;
+    max-width: 200px;
+    display: flex;
+}
 table {
 	width: 100%;
 	border-collapse: collapse;
@@ -109,6 +119,19 @@ tr:hover {
 	justify-content: left;
 	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
 }
+.mobile-card .food-item-img {
+	width: 100%;
+	height: 120px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.food-item-img img {
+	width: 100%;
+	height: 120px;
+	object-fit: cover;
+	border-radius: 8px;
+}
 .mobile-card #info-tag {
 	width: 95%;
 	margin: 0.5rem 0;
@@ -138,6 +161,9 @@ tr:hover {
 	align-items: center;
 	justify-content: center;
 	gap: 3px;
+}
+.action-user a#view {
+	background: #0b9cff;
 }
 .action-user a#edit {
 	background: #033849;

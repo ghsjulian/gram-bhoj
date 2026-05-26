@@ -7,29 +7,29 @@ const DashboardCard = () => {
 			icon: "📦",
 			value: "268",
 			subtitle: "↑ 24% • vs yesterday",
-			color: "#22c55e",
+			color: "#22c55e"
 		},
 		{
 			title: "Revenue",
 			icon: "৳",
 			value: "2,14,850",
 			subtitle: "↑ 18% • vs yesterday",
-			color: "#22c55e",
+			color: "#22c55e"
 		},
 		{
 			title: "Active Deliveries",
 			icon: "🚀",
 			value: "94",
 			subtitle: "12 delayed",
-			color: "#eab308",
+			color: "#eab308"
 		},
 		{
 			title: "Happy Customers",
 			icon: "❤️",
 			value: "1.8k",
 			subtitle: "+87 today",
-			color: "#22c55e",
-		},
+			color: "#22c55e"
+		}
 	];
 
 	return (
@@ -56,7 +56,7 @@ const DashboardCard = () => {
 				}
 
 				.page-title{
-					font-size: clamp(28px, 5vw, 38px);
+					font-size: 22px;
 					font-weight: 700;
 					color: var(--text);
 					margin: 0;
@@ -108,7 +108,7 @@ const DashboardCard = () => {
 				}
 
 				.stat-value{
-					font-size: 36px;
+					font-size: 22px;
 					font-weight: 700;
 					color: var(--text);
 					margin-bottom: 10px;
@@ -225,158 +225,121 @@ const DashboardCard = () => {
 				}
 			`}</style>
 
-			<div className="dashboard-wrapper">
-				<div className="page-header">
-					<h1 className="page-title">
-						Good Morning, Admin 👋
-					</h1>
+			<div className='dashboard-wrapper'>
+				<div className='page-header'>
+					<h1 className='page-title'>Good Morning, Admin 👋</h1>
 
-					<div className="live-box">
-						<span className="live-dot">●</span>
+					<div className='live-box'>
+						<span className='live-dot'>●</span>
 						Live Now
 					</div>
 				</div>
 
 				{/* Stats */}
-				<div className="stats-grid">
+				<div className='stats-grid'>
 					{stats.map((item, index) => (
-						<div className="stat-card" key={index}>
-							<div className="stat-header">
+						<div className='stat-card' key={index}>
+							<div className='stat-header'>
 								<div>{item.title}</div>
 								<span style={{ fontSize: "28px" }}>
 									{item.icon}
 								</span>
 							</div>
 
-							<div className="stat-value">
-								{item.value}
-							</div>
+							<div className='stat-value'>{item.value}</div>
 
 							<div
-								className="stat-subtitle"
-								style={{ color: item.color }}
-							>
+								className='stat-subtitle'
+								style={{ color: item.color }}>
 								{item.subtitle}
 							</div>
 						</div>
 					))}
 				</div>
 
-				<div className="dashboard-grid">
+				<div className='dashboard-grid'>
 					{/* Recent Orders */}
-					<div className="card">
-						<h3 className="card-title">
-							Recent Orders
-						</h3>
+					<div className='card'>
+						<h3 className='card-title'>Recent Orders</h3>
 
-						<div className="orders-list">
-							<div className="order-item">
+						<div className='orders-list'>
+							<div className='order-item'>
 								<div>
-									<div className="order-id">
-										#GB-8924
-									</div>
+									<div className='order-id'>#GB-8924</div>
 
-									<div className="order-name">
+									<div className='order-name'>
 										Rahim Khan • Mutton Biriyani
 									</div>
 								</div>
 
-								<div className="order-right">
-									<div className="order-price">
-										৳ 420
-									</div>
+								<div className='order-right'>
+									<div className='order-price'>৳ 420</div>
 
-									<span className="status">
-										Delivered
-									</span>
+									<span className='status'>Delivered</span>
 								</div>
 							</div>
 
-							<div className="order-item">
+							<div className='order-item'>
 								<div>
-									<div className="order-id">
-										#GB-8925
-									</div>
+									<div className='order-id'>#GB-8925</div>
 
-									<div className="order-name">
+									<div className='order-name'>
 										Sumaiya Akter • Chicken Roast
 									</div>
 								</div>
 
-								<div className="order-right">
-									<div className="order-price">
-										৳ 320
-									</div>
+								<div className='order-right'>
+									<div className='order-price'>৳ 320</div>
 
-									<span className="status">
-										Delivered
-									</span>
+									<span className='status'>Delivered</span>
 								</div>
 							</div>
 
-							<div className="order-item">
+							<div className='order-item'>
 								<div>
-									<div className="order-id">
-										#GB-8926
-									</div>
+									<div className='order-id'>#GB-8926</div>
 
-									<div className="order-name">
+									<div className='order-name'>
 										Tanvir Hasan • Beef Kala Bhuna
 									</div>
 								</div>
 
-								<div className="order-right">
-									<div className="order-price">
-										৳ 580
-									</div>
+								<div className='order-right'>
+									<div className='order-price'>৳ 580</div>
 
-									<span className="status">
-										Delivered
-									</span>
+									<span className='status'>Delivered</span>
 								</div>
 							</div>
 						</div>
 					</div>
 
 					{/* Trending */}
-					<div className="card">
-						<h3 className="card-title">
-							Trending This Week
-						</h3>
+					<div className='card'>
+						<h3 className='card-title'>Trending This Week</h3>
 
-						<div className="trending-list">
-							<div className="trending-item">
-								<div>
-									Mutton Kacchi Biriyani
-								</div>
+						<div className='trending-list'>
+							<div className='trending-item'>
+								<div>Mutton Kacchi Biriyani</div>
 
-								<div className="trending-badge">
-									168
-								</div>
+								<div className='trending-badge'>168</div>
 							</div>
 
-							<div className="trending-item">
+							<div className='trending-item'>
 								<div>Shorshe Ilish</div>
 
-								<div className="trending-badge">
-									97
-								</div>
+								<div className='trending-badge'>97</div>
 							</div>
 
-							<div className="trending-item">
+							<div className='trending-item'>
 								<div>Chicken Tehari</div>
 
-								<div className="trending-badge">
-									142
-								</div>
+								<div className='trending-badge'>142</div>
 							</div>
 
-							<div className="trending-item">
+							<div className='trending-item'>
 								<div>Beef Rezala</div>
 
-								<div className="trending-badge">
-									121
-								</div>
+								<div className='trending-badge'>121</div>
 							</div>
 						</div>
 					</div>

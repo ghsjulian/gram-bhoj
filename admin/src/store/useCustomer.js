@@ -9,10 +9,11 @@ const useCustomer = create((set, get) => ({
 	currentPage: 1,
 	totalPages: 1,
 	totalCustomers: 0,
-	limit: 10,
+	limit: 8,
 	search: "",
 	status: "",
 	sortBy: "name",
+	
 	// ---- Fetch Customers ----
 	getCustomers: async ({
 		page = 1,
@@ -24,7 +25,7 @@ const useCustomer = create((set, get) => ({
 			set({ loading: true, error: null });
 			const query = new URLSearchParams({
 				page,
-				limit: 10,
+				limit: 8,
 				search,
 				status,
 				sortBy
@@ -51,16 +52,25 @@ const useCustomer = create((set, get) => ({
 			});
 		}
 	},
-	deleteCustomer: async (customerId, target) => {
+
+	// ---- Delete Customer ----
+	deleteCustomer: async (customerId) => {
 		try {
 			set({ isDeleting: true });
-			const targetEl = document.querySelector(target);
-			const { data } = await axios.delete(
+			await axios.delete(
 				`/admin/delete-customers?customerId=${customerId}`
 			);
-			set({isDeleting:false})
-			targetEl.remove();
-			await get().getCustomers()
+			
+			// Safely update React state instead of directly manipulating the DOM
+			const currentCustomers = get().customers;
+			const updatedCustomers = currentCustomers.filter(user => user._id !== customerId);
+			const currentTotal = get().totalCustomers;
+
+			set({ 
+				customers: updatedCustomers,
+				totalCustomers: Math.max(0, currentTotal - 1),
+				isDeleting: false 
+			});
 		} catch (error) {
 			console.log(
 				"Error deleting customer - client side, ",

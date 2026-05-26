@@ -24,6 +24,7 @@ const Customer = () => {
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState("");
 	const [sortBy, setSortBy] = useState("name");
+
 	// ---- FILTER API CALL ----
 	useEffect(() => {
 		const timer = setTimeout(() => {
@@ -33,7 +34,7 @@ const Customer = () => {
 				status,
 				sortBy
 			});
-		}, 500);
+		}, 1100);
 
 		return () => clearTimeout(timer);
 	}, [search, status, sortBy]);
@@ -89,17 +90,11 @@ const Customer = () => {
 		link.click();
 		document.body.removeChild(link);
 	};
-	// ---- EXPORT CSV ----
+
+	// ---- EXPORT JSON ----
 	const exportJSON = () => {
-		const headers = [
-			"Name",
-			"Phone",
-			"Location",
-			"Orders",
-			"Join Date",
-			"Status"
-		];
-		let rows = customers;
+		// Used a shallow copy spread instead of mutating state via .push() directly
+		let rows = [...customers];
 		rows.push({
 			developer: "Ghs Julian",
 			contact: "+8801302661227"
@@ -206,8 +201,10 @@ const Customer = () => {
 							{loading ? (
 								<DeskCustomerSkeleton />
 							) : customers.length > 0 ? (
-								customers.map((user,index) => (
-									<tr id={`#desk-item-${index}`} key={user._id}>
+								customers.map((user, index) => (
+									<tr
+										id={`#desk-item-${index}`}
+										key={user._id}>
 										<td>
 											<strong className='customer-name'>
 												{user.name}
@@ -243,11 +240,8 @@ const Customer = () => {
 												</NavLink>
 												<NavLink
 													onClick={(e) => {
-														(e.preventDefault(),
-															deleteCustomer(
-																user?._id,
-																`#desk-item-${index}`
-															));
+														e.preventDefault();
+														deleteCustomer(user?._id);
 													}}
 													id='del'
 													to='#'>
@@ -274,17 +268,16 @@ const Customer = () => {
 						</tbody>
 					</table>
 				</div>
-				{/*<!-- Mobile Cards -->*/}
+				{/**/}
 				<div id='mobileCards'>
 					{loading ? (
 						<MobileCustomerSkeleton />
-					) : (
+					) : customers?.length > 0 ? (
 						customers.map((customer, index) => (
 							<div
-								key={index}
+								key={customer._id}
 								id={`mobile-item-${index}`}
-								className='mobile-card'
-								key={customer._id}>
+								className='mobile-card'>
 								<span id='info-tag'>
 									Name : {customer.name}
 								</span>
@@ -335,11 +328,8 @@ const Customer = () => {
 									</NavLink>
 									<NavLink
 										onClick={(e) => {
-											(e.preventDefault(),
-												deleteCustomer(
-													customer?._id,
-													`#mobile-item-${index}`
-												));
+											e.preventDefault();
+											deleteCustomer(customer?._id);
 										}}
 										id='del'
 										to='#'>
@@ -353,38 +343,49 @@ const Customer = () => {
 								</div>
 							</div>
 						))
+					) : (
+						<div className='mobile-card'>
+							<h3 style={{ textAlign: "center" }}>
+								No customer found!
+							</h3>
+						</div>
 					)}
+
 					{/* PAGINATION */}
-					<div className='pagination' id='pagination'>
-						<div
-							className='page-btn'
-							onClick={() => {
-								if (currentPage > 1) {
-									handlePageChange(currentPage - 1);
-								}
-							}}>
-							Prev
-						</div>
-						{Array.from({ length: totalPages }, (_, index) => (
+					{customers.length !== 0 && (
+						<div className='pagination' id='pagination'>
 							<div
-								key={index + 1}
-								className={`page-btn ${
-									currentPage === index + 1 ? "active" : ""
-								}`}
-								onClick={() => handlePageChange(index + 1)}>
-								{index + 1}
+								className='page-btn'
+								onClick={() => {
+									if (currentPage > 1) {
+										handlePageChange(currentPage - 1);
+									}
+								}}>
+								Prev
 							</div>
-						))}
-						<div
-							className='page-btn'
-							onClick={() => {
-								if (currentPage < totalPages) {
-									handlePageChange(currentPage + 1);
-								}
-							}}>
-							Next
+							{Array.from({ length: totalPages }, (_, index) => (
+								<div
+									key={index + 1}
+									className={`page-btn ${
+										currentPage === index + 1
+											? "active"
+											: ""
+									}`}
+									onClick={() => handlePageChange(index + 1)}>
+									{index + 1}
+								</div>
+							))}
+							<div
+								className='page-btn'
+								onClick={() => {
+									if (currentPage < totalPages) {
+										handlePageChange(currentPage + 1);
+									}
+								}}>
+								Next
+							</div>
 						</div>
-					</div>
+					)}
 				</div>
 			</div>
 		</div>

@@ -11,7 +11,6 @@ const deleteCustomer = async(req,res)=>{
                 message : "Customer not found"
             })
         }
-        console.log(user)
         return res.status(200).json({
             success: true,
             message : "Customer deleted successfully"

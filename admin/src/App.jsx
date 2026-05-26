@@ -14,6 +14,9 @@ import SetNewPassword from "./pages/SetNewPassword";
 import Layout from "./layouts";
 import Dashboard from "./pages/Dashboard";
 import Customer from "./pages/Customer";
+import AddFood from "./pages/AddFood";
+import EditFood from "./pages/EditFood";
+import Foods from "./pages/Foods";
 
 const App = () => {
 	const { admin, checkAuth, isAdmin } = useAuth();
@@ -48,6 +51,30 @@ const App = () => {
 						element={
 							<IsAdmin>
 								<Customer />
+							</IsAdmin>
+						}
+					/>
+					<Route
+						path='add-food'
+						element={
+							<IsAdmin>
+								<AddFood />
+							</IsAdmin>
+						}
+					/>
+					<Route
+						path='edit-food'
+						element={
+							<IsAdmin>
+								<EditFood />
+							</IsAdmin>
+						}
+					/>
+					<Route
+						path='food-items'
+						element={
+							<IsAdmin>
+								<Foods />
 							</IsAdmin>
 						}
 					/>

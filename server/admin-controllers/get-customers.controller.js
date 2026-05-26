@@ -4,7 +4,7 @@ const getCustomers = async (req, res) => {
 	try {
 		let {
 			page = 1,
-			limit = 10,
+			limit = 8,
 			search = "",
 			status = "",
 			sortBy = "name"
@@ -14,7 +14,10 @@ const getCustomers = async (req, res) => {
 		limit = Number(limit);
 
 		// ---- FILTER QUERY ----
-		const query = {};
+		// Always exclude ADMIN users so backend matching matches the results
+		const query = {
+			role: { $ne: "ADMIN" }
+		};
 
 		// SEARCH
 		if (search) {
@@ -39,10 +42,12 @@ const getCustomers = async (req, res) => {
 				}
 			];
 		}
+		
 		// STATUS
 		if (status) {
 			query.status = status;
 		}
+
 		// ---- SORTING ----
 		let sortOption = {};
 		if (sortBy === "orders") {
@@ -50,23 +55,26 @@ const getCustomers = async (req, res) => {
 		} else if (sortBy === "date") {
 			sortOption = { createdAt: -1 };
 		} else {
-			sortOption = { name: 1 };
+			sortOption = { name: 1 }; // Default: Alphabetical A-Z
 		}
-		// ---- TOTAL ----
+
+		// ---- TOTAL COUNT ----
+		// Count documents using the exact same filters applied to the query
 		const totalCustomers = await User.countDocuments(query);
+
 		// ---- GET USERS ----
 		const customers = await User.find(query)
 			.sort(sortOption)
 			.skip((page - 1) * limit)
 			.limit(limit)
 			.select("-password");
-		console.log(customers)
+
 		return res.status(200).json({
 			success: true,
 			customers,
 			currentPage: page,
-			totalPages: Math.ceil(totalCustomers / limit),
-			totalCustomers
+			totalPages: Math.ceil(totalCustomers / limit), // Fixed math
+			totalCustomers: totalCustomers
 		});
 	} catch (error) {
 		console.log("Error in get-customers.controller.js \n", error);
